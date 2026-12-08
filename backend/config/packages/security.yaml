@@ -1,0 +1,25 @@
+security:
+    password_hashers:
+        App\Entity\User: 'auto'
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+        api:
+            pattern: ^/api
+            stateless: true
+            provider: app_user_provider
+            access_token:
+                token_handler: App\Security\ApiTokenHandler
+    access_control:
+        - { path: ^/api/(login|register|catalogue|categories|contact|bannieres), roles: PUBLIC_ACCESS }
+        - { path: ^/api/admin, roles: ROLE_ADMIN }
+        - { path: ^/api/vendeur, roles: ROLE_VENDEUR }
+        - { path: ^/api/client, roles: ROLE_CLIENT }
+        - { path: ^/api/portefeuille, roles: [ROLE_CLIENT, ROLE_VENDEUR] }
+        - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }

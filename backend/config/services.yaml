@@ -1,0 +1,17 @@
+parameters:
+    front_origin: '%env(FRONT_ORIGIN)%'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+
+    App\EventSubscriber\CorsSubscriber:
+        arguments:
+            $frontOrigin: '%front_origin%'

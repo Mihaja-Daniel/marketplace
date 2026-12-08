@@ -1,0 +1,6 @@
+titre;description;prix;stock;categorie;image
+Montre connectée;Étanche IP68;120000;12;Électronique;
+Sac à dos;Toile renforcée;55000;20;Mode;
+Miel de litchi 500g;Récolte locale;18000;40;Alimentation;
+Lampe solaire;LED 10W;32000;0;Maison;
+;Ligne invalide (titre manquant);1000;5;Mode;
