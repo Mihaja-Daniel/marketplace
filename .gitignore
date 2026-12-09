@@ -3,3 +3,5 @@ dist/
 vendor/
 var/
 .env.local
+.env
+node_modules/
