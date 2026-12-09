@@ -5,3 +5,4 @@ var/
 .env.local
 .env
 node_modules/
+.env
